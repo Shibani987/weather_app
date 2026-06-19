@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Application</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="weather-panel" aria-label="Weather application">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Live Forecast</p>
+          <h1>Weather App</h1>
+        </div>
+        <button class="location-btn" id="locationBtn" type="button" title="Use current location" aria-label="Use current location">
+          <span aria-hidden="true">LOC</span>
+        </button>
+      </div>
+
+      <form class="search-form" id="searchForm">
+        <input
+          id="cityInput"
+          type="search"
+          placeholder="Search city"
+          autocomplete="off"
+          aria-label="City name"
+          required
+        >
+        <button type="submit">Search</button>
+      </form>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <section class="current-weather" id="currentWeather">
+        <div class="place-row">
+          <div>
+            <p class="city-name" id="cityName">Kolkata, India</p>
+            <p class="date-text" id="dateText">Today</p>
+          </div>
+          <div class="weather-icon" id="weatherIcon" aria-hidden="true">SUN</div>
+        </div>
+
+        <div class="temp-row">
+          <p class="temperature"><span id="temperature">--</span><sup>&deg;C</sup></p>
+          <p class="condition" id="condition">Search a city to see weather</p>
+        </div>
+
+        <div class="stats-grid">
+          <article>
+            <span>Feels Like</span>
+            <strong id="feelsLike">--&deg;C</strong>
+          </article>
+          <article>
+            <span>Humidity</span>
+            <strong id="humidity">--%</strong>
+          </article>
+          <article>
+            <span>Wind</span>
+            <strong id="wind">-- km/h</strong>
+          </article>
+          <article>
+            <span>Pressure</span>
+            <strong id="pressure">-- hPa</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="forecast-section" aria-label="Five day forecast">
+        <div class="section-title">
+          <h2>5 Day Forecast</h2>
+          <span id="timezone">Local time</span>
+        </div>
+        <div class="forecast-list" id="forecastList"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
